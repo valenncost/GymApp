@@ -1,4 +1,7 @@
 // Iconos como SVG inline: no traen dependencias y heredan currentColor.
+// Ojo: `className` PISA el valor por defecto, tamaño incluido. Si le pasás
+// solo un color, el svg sale del tamaño que quiera. Pasá siempre las dos
+// cosas: className="h-5 w-5 text-exito".
 type Props = { className?: string };
 
 const base = 'h-6 w-6';

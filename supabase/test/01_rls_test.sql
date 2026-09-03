@@ -13,10 +13,12 @@ insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'ana@test.local'),
   ('22222222-2222-2222-2222-222222222222', 'beto@test.local');
 
+-- Nombres a proposito raros: el test corre despues de las semillas y
+-- el catalogo tiene indice unico por nombre.
 insert into public.ejercicios (id, nombre, grupo_muscular, user_id) values
-  ('aaaaaaa1-0000-0000-0000-000000000001', 'Sentadilla en maquina', 'piernas', null),
-  ('aaaaaaa1-0000-0000-0000-000000000002', 'Invento de Ana',        'pecho',   '11111111-1111-1111-1111-111111111111'),
-  ('aaaaaaa1-0000-0000-0000-000000000003', 'Invento de Beto',       'pecho',   '22222222-2222-2222-2222-222222222222');
+  ('aaaaaaa1-0000-0000-0000-000000000001', 'Ejercicio de prueba del catalogo', 'piernas', null),
+  ('aaaaaaa1-0000-0000-0000-000000000002', 'Invento de Ana',  'pecho', '11111111-1111-1111-1111-111111111111'),
+  ('aaaaaaa1-0000-0000-0000-000000000003', 'Invento de Beto', 'pecho', '22222222-2222-2222-2222-222222222222');
 
 insert into public.rutinas (id, user_id, nombre, orden) values
   ('bbbbbbb1-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Dia A de Ana',  0),
@@ -63,9 +65,16 @@ begin
      and (select peso_kg from public.series) = 80,
     'Ana ve series ajenas';
 
-  -- catalogo (user_id null) + el propio, nunca el de Beto
-  assert (select count(*) from public.ejercicios) = 2,
-    'el catalogo publico + propios no da 2 para Ana';
+  -- catalogo (user_id null) + el propio, nunca el de Beto.
+  -- Contamos solo los que tienen dueño: el catalogo publico ya viene
+  -- sembrado y su tamaño no tiene que importar acá.
+  assert (select count(*) from public.ejercicios where user_id is not null) = 1,
+    'Ana ve ejercicios de otro dueño';
+  assert exists (select 1 from public.ejercicios where nombre = 'Invento de Ana'),
+    'Ana no ve su propio ejercicio';
+  assert exists (select 1 from public.ejercicios
+                 where nombre = 'Ejercicio de prueba del catalogo'),
+    'Ana no ve el catalogo publico';
   assert not exists (select 1 from public.ejercicios where nombre = 'Invento de Beto'),
     'Ana ve ejercicios propios de Beto';
 

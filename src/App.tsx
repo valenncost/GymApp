@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './estado/auth';
+import { configurado } from './lib/supabase';
 import { engancharSincronizacion } from './lib/sync';
 import { TabBar } from './componentes/TabBar';
 import { EstadoConexion } from './componentes/EstadoConexion';
@@ -24,6 +25,8 @@ export function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  if (!configurado) return <FaltaConfigurar />;
 
   if (cargando) {
     return (
@@ -57,6 +60,23 @@ export function App() {
         </Routes>
       </main>
       {!enSesion && <TabBar />}
+    </div>
+  );
+}
+
+function FaltaConfigurar() {
+  return (
+    <div className="mx-auto flex min-h-full max-w-app flex-col justify-center gap-4 px-5 py-10">
+      <h1 className="titulo text-2xl">Falta configurar Supabase</h1>
+      <p className="text-sm text-tenue">
+        La app no encuentra las claves del proyecto. Copiá <code>.env.example</code> a{' '}
+        <code>.env</code>, completá <code>VITE_SUPABASE_URL</code> y{' '}
+        <code>VITE_SUPABASE_ANON_KEY</code> con los datos de tu proyecto (Project Settings
+        → API) y volvé a buildear.
+      </p>
+      <p className="text-sm text-tenue">
+        Los pasos completos están en el README.
+      </p>
     </div>
   );
 }

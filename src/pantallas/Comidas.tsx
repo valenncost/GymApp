@@ -72,13 +72,7 @@ export function Comidas() {
 
       {/* Total del dia -------------------------------------------- */}
       <div className="tarjeta space-y-4 p-5">
-        <div className="flex items-baseline justify-between">
-          <span className="titulo text-sm text-tenue">Total del día</span>
-          <span className="cifra text-2xl">
-            {num(Math.round(total.kcal))}
-            <span className="ml-1 text-sm text-tenue">/ {num(metaKcal)} kcal</span>
-          </span>
-        </div>
+        <span className="titulo text-sm text-tenue">Total del día</span>
         <Barra
           etiqueta="Calorías"
           actual={num(Math.round(total.kcal))}
@@ -207,7 +201,7 @@ export function Comidas() {
                   : 'Sin tomar'}
               </span>
             </span>
-            {creatinaLista && <IconoTilde className="text-exito" />}
+            {creatinaLista && <IconoTilde className="h-5 w-5 shrink-0 text-exito" />}
           </button>
 
           <div className="flex items-center justify-between">

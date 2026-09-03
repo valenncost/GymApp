@@ -3,18 +3,23 @@ import { createClient } from '@supabase/supabase-js';
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-if (!url || !anon) {
-  // Falla ruidoso y temprano: sin esto no arranca nada.
-  throw new Error(
-    'Faltan VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. Copiá .env.example a .env.',
-  );
-}
+/**
+ * false cuando falta el .env. En vez de reventar al importar (y dejar la
+ * pantalla en blanco), la app muestra un cartel explicando que falta.
+ */
+export const configurado = Boolean(url && anon);
 
-export const supabase = createClient(url, anon, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true,
-    storageKey: 'gymapp-auth',
+// Estas claves son publicas y van al bundle: esta bien que asi sea. Lo
+// que protege los datos es RLS, no esconderlas.
+export const supabase = createClient(
+  url || 'https://sin-configurar.supabase.co',
+  anon || 'sin-configurar',
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storageKey: 'gymapp-auth',
+    },
   },
-});
+);
