@@ -181,10 +181,16 @@ function embeber(tabla: string, filas: Record<string, unknown>[], estado: Estado
   return filas;
 }
 
-export async function montarSupabaseFalso(page: Page, estado: EstadoFalso) {
-  // Sesion ya iniciada: la app arranca adentro.
+export async function montarSupabaseFalso(
+  page: Page,
+  estado: EstadoFalso,
+  opciones: { conSesion?: boolean } = {},
+) {
+  // Por defecto la app arranca con la sesion ya iniciada. Con
+  // `conSesion: false` se ve la pantalla de ingreso.
   const token = jwtFalso();
-  await page.addInitScript(
+  if (opciones.conSesion !== false)
+    await page.addInitScript(
     ([clave, sesion]) => {
       window.localStorage.setItem(clave as string, sesion as string);
     },

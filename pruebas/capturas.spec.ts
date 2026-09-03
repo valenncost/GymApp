@@ -97,8 +97,13 @@ test('capturas de todas las pantallas', async ({ page }) => {
   await page.waitForSelector('text=Metas del día');
   await foto('6-perfil');
 
-  await page.evaluate(() => window.localStorage.clear());
+});
+
+test('captura de la pantalla de ingreso', async ({ page }) => {
+  // Sin sesion: el arranque de la app.
+  await montarSupabaseFalso(page, estadoBase(), { conSesion: false });
   await page.goto('/');
   await page.waitForSelector('text=Entrar');
-  await foto('7-ingreso');
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${CARPETA}/7-ingreso.png`, fullPage: true });
 });
