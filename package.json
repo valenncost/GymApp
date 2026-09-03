@@ -12,7 +12,10 @@
     "deploy": "npm run build && wrangler deploy",
     "seed:ejercicios": "node scripts/generar-seed-ejercicios.mjs",
     "seed:imagenes": "node scripts/subir-imagenes.mjs",
-    "iconos": "node scripts/generar-iconos.mjs"
+    "iconos": "node scripts/generar-iconos.mjs",
+    "test": "playwright test pruebas/app.spec.ts",
+    "test:ui": "playwright test --ui",
+    "capturas": "playwright test pruebas/capturas.spec.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
@@ -21,6 +24,7 @@
     "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.2",
@@ -30,6 +34,6 @@
     "typescript": "^5.6.2",
     "vite": "^5.4.8",
     "vite-plugin-pwa": "^0.20.5",
-    "wrangler": "^3.80.2"
+    "wrangler": "^4.128.0"
   }
 }

@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-fondo text-texto font-sans antialiased;
+    /* Nada de rebote elastico arriba y abajo en standalone. */
+    overscroll-behavior-y: none;
+  }
+
+  /* Numeros siempre alineados en columna. */
+  .num,
+  input[type='number'],
+  table {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* Sin flechitas en los inputs numericos: molestan en mobile. */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .tarjeta {
+    @apply rounded-tarjeta border border-borde bg-tarjeta;
+  }
+
+  .titulo {
+    @apply font-cond font-bold uppercase tracking-wide;
+  }
+
+  .cifra {
+    @apply font-cond font-bold num tracking-tight;
+  }
+
+  .boton {
+    @apply flex items-center justify-center gap-2 rounded-tarjeta px-4 py-3
+           font-cond text-base font-bold uppercase tracking-wide
+           transition-transform active:scale-[0.98] disabled:opacity-40
+           disabled:active:scale-100;
+  }
+
+  .boton-acento {
+    @apply boton bg-acento text-fondo;
+  }
+
+  .boton-borde {
+    @apply boton border border-borde bg-tarjeta text-texto;
+  }
+
+  .campo {
+    @apply w-full rounded-tarjeta border border-borde bg-fondo px-4 py-3
+           text-base text-texto placeholder:text-tenue
+           focus:border-acento focus:outline-none;
+  }
+
+  /* Barra de tabs: respeta el area segura de iOS. */
+  .safe-abajo {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-arriba {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}

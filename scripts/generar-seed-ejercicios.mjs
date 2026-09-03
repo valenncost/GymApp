@@ -15,9 +15,10 @@
 
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
-import { NOMBRES, GRUPOS, EQUIPAMIENTO, DESCARTADOS } from './traducciones-ejercicios.mjs';
+import { NOMBRES, GRUPOS, EQUIPAMIENTO } from './traducciones-ejercicios.mjs';
+import { bajarCatalogo, faltanTraducciones, seleccionar, FUENTE_DATOS } from './seleccion.mjs';
 
-const FUENTE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json';
+const FUENTE = FUENTE_DATOS;
 const SALIDA = new URL('../supabase/migrations/0005_seed_ejercicios.sql', import.meta.url);
 const NAMESPACE = 'gymapp.ejercicios.free-exercise-db';
 
@@ -31,15 +32,9 @@ function uuidv5(nombre) {
 
 const q = (v) => (v === null || v === undefined ? 'null' : `'${String(v).replace(/'/g, "''")}'`);
 
-const res = await fetch(FUENTE);
-if (!res.ok) throw new Error(`no pude bajar el dataset: HTTP ${res.status}`);
-const todos = await res.json();
+const elegidos = seleccionar(await bajarCatalogo());
 
-const elegidos = todos
-  .filter((e) => EQUIPAMIENTO[e.equipment] && e.category === 'strength')
-  .filter((e) => !DESCARTADOS.has(e.name));
-
-const sinTraducir = elegidos.filter((e) => !NOMBRES[e.name]).map((e) => e.name);
+const sinTraducir = faltanTraducciones(elegidos);
 if (sinTraducir.length) {
   console.error('Faltan traducciones en scripts/traducciones-ejercicios.mjs:');
   for (const n of sinTraducir) console.error(`  '${n}': '',`);

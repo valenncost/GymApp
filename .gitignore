@@ -6,3 +6,6 @@ dist/
 .wrangler/
 .DS_Store
 *.tsbuildinfo
+capturas/
+test-results/
+playwright-report/
