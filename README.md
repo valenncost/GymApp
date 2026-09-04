@@ -21,7 +21,9 @@ schema (`gymapp`), no en `public`, así que no choca con tablas, triggers
 ni buckets de lo que ya tengas ahí.
 
 Correr las migraciones en orden desde el SQL Editor (o con la CLI,
-`supabase db push`):
+`supabase db push`). Si no tenés una computadora a mano, está todo junto
+en **`supabase/instalar-todo.sql`**: se copia y se pega una sola vez en
+lugar de cinco (ver *Instalar desde el celular*, más abajo).
 
 | Archivo | Qué hace |
 |---|---|
@@ -87,6 +89,45 @@ npm run deploy
 `wrangler.toml` sirve `dist/` como assets estáticos con fallback a
 `index.html` (la app es una SPA). Las variables `VITE_*` se hornean en el
 build, así que hay que buildear con el `.env` correcto.
+
+---
+
+## Instalar desde el celular, sin computadora
+
+Se puede hacer todo desde el navegador del teléfono. Conviene poner
+"Solicitar sitio de escritorio" en los dos paneles.
+
+**1. La base.** En Supabase, SQL Editor. Abrir
+[`supabase/instalar-todo.sql`](supabase/instalar-todo.sql) en GitHub, tocar
+*Raw*, seleccionar todo, copiar, pegar en el editor y Run. Son las cinco
+migraciones juntas, en orden. Después, en *Project Settings → API →
+Exposed schemas*, agregar `gymapp`.
+
+**2. El deploy.** En el panel de Cloudflare, conectar el repo de GitHub
+en vez de usar `wrangler` desde una terminal:
+
+| Campo | Valor |
+|---|---|
+| Rama | la que estés usando |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Variables | `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` |
+
+Cloudflare buildea en sus servidores y te da la URL. Cada push redeploya
+solo. Las claves quedan en el panel de Cloudflare, nunca en el repo.
+
+**3. Instalarla.** Abrir esa URL en el teléfono → Compartir → *Agregar a
+inicio*. Queda como app, en pantalla completa.
+
+Lo único que no se puede hacer desde el celular es `npm run seed:imagenes`
+(necesita Node). No pasa nada: sin eso las imágenes igual se ven, salen del
+CDN público de Free Exercise DB.
+
+> La *anon key* es pública por diseño: viaja dentro de la app y cualquiera
+> que abra la web la puede leer. Lo que protege los datos es RLS. La
+> **service_role key** es otra cosa: se saltea RLS entero, no va nunca ni
+> en el repo ni en Cloudflare. Solo se usa desde tu máquina para subir las
+> imágenes.
 
 ---
 

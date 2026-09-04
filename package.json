@@ -15,7 +15,8 @@
     "iconos": "node scripts/generar-iconos.mjs",
     "test": "playwright test pruebas/app.spec.ts",
     "test:ui": "playwright test --ui",
-    "capturas": "playwright test pruebas/capturas.spec.ts"
+    "capturas": "playwright test pruebas/capturas.spec.ts",
+    "sql:completo": "node scripts/armar-sql-completo.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
