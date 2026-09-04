@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Baja las imagenes de Free Exercise DB y las sube al bucket
- * `ejercicios` de Supabase Storage, respetando la misma ruta relativa
- * que quedo guardada en `ejercicios.imagen_url`.
+ * `gymapp-ejercicios` de Supabase Storage, respetando la misma ruta
+ * relativa que quedo guardada en `gymapp.ejercicios.imagen_url`.
  *
  *   SUPABASE_URL=https://xxxx.supabase.co \
  *   SUPABASE_SERVICE_ROLE_KEY=eyJ... \
@@ -16,7 +16,7 @@ import { bajarCatalogo, seleccionar, FUENTE_IMAGENES } from './seleccion.mjs';
 
 const URL_BASE = process.env.SUPABASE_URL?.replace(/\/$/, '');
 const CLAVE = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const BUCKET = process.env.SUPABASE_BUCKET ?? 'ejercicios';
+const BUCKET = process.env.SUPABASE_BUCKET ?? 'gymapp-ejercicios';
 const PISAR = process.env.PISAR === '1';
 
 if (!URL_BASE || !CLAVE) {

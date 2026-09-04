@@ -76,11 +76,11 @@ let sql = `-- ==================================================================
 --   nombres traducidos a mano en scripts/traducciones-ejercicios.mjs
 --
 -- ${filas.length} ejercicios de gimnasio (maquinas, poleas, barra, mancuernas).
--- imagen_url guarda la ruta relativa dentro del bucket \`ejercicios\`.
+-- imagen_url guarda la ruta relativa dentro del bucket \`gymapp-ejercicios\`.
 -- Los uuid son deterministas: re-sembrar no rompe el historial.
 -- =====================================================================
 
-insert into public.ejercicios (id, nombre, grupo_muscular, equipamiento, imagen_url, user_id) values
+insert into gymapp.ejercicios (id, nombre, grupo_muscular, equipamiento, imagen_url, user_id) values
 `;
 
 sql += filas

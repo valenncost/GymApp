@@ -3,6 +3,8 @@
 -- =====================================================================
 -- Bucket publico de solo lectura. Lo escribe unicamente el script de
 -- carga (scripts/subir-imagenes.mjs) con la service role key.
+-- El nombre lleva prefijo porque los buckets son del proyecto entero:
+-- un `ejercicios` pelado podria chocar con otra app.
 -- Se saltea si el schema `storage` no existe (Postgres pelado en tests).
 -- =====================================================================
 
@@ -14,11 +16,11 @@ begin
   end if;
 
   insert into storage.buckets (id, name, public)
-  values ('ejercicios', 'ejercicios', true)
+  values ('gymapp-ejercicios', 'gymapp-ejercicios', true)
   on conflict (id) do update set public = true;
 
-  drop policy if exists "ejercicios_lectura_publica" on storage.objects;
-  create policy "ejercicios_lectura_publica" on storage.objects
-    for select using (bucket_id = 'ejercicios');
+  drop policy if exists "gymapp_ejercicios_lectura_publica" on storage.objects;
+  create policy "gymapp_ejercicios_lectura_publica" on storage.objects
+    for select using (bucket_id = 'gymapp-ejercicios');
 end
 $$;

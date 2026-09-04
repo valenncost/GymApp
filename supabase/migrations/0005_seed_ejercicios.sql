@@ -8,11 +8,11 @@
 --   nombres traducidos a mano en scripts/traducciones-ejercicios.mjs
 --
 -- 364 ejercicios de gimnasio (maquinas, poleas, barra, mancuernas).
--- imagen_url guarda la ruta relativa dentro del bucket `ejercicios`.
+-- imagen_url guarda la ruta relativa dentro del bucket `gymapp-ejercicios`.
 -- Los uuid son deterministas: re-sembrar no rompe el historial.
 -- =====================================================================
 
-insert into public.ejercicios (id, nombre, grupo_muscular, equipamiento, imagen_url, user_id) values
+insert into gymapp.ejercicios (id, nombre, grupo_muscular, equipamiento, imagen_url, user_id) values
   -- Press Sit-Up
   ('eab7c347-38c2-5406-afd3-a961412ef0d7', 'Abdominal con press de barra', 'Abdominales', 'Barra', 'Press_Sit-Up/0.jpg', null),
   -- Standing Rope Crunch

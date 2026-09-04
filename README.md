@@ -15,18 +15,27 @@ rioplatense, tema oscuro, mobile first.
 
 ### 1. Proyecto de Supabase
 
-Crear uno en [supabase.com](https://supabase.com) y correr las migraciones
-en orden desde el SQL Editor (o con la CLI, `supabase db push`):
+Sirve tanto un proyecto nuevo en [supabase.com](https://supabase.com) como
+uno que ya tengas usando para otra cosa: todo GymApp vive en su propio
+schema (`gymapp`), no en `public`, así que no choca con tablas, triggers
+ni buckets de lo que ya tengas ahí.
+
+Correr las migraciones en orden desde el SQL Editor (o con la CLI,
+`supabase db push`):
 
 | Archivo | Qué hace |
 |---|---|
-| `supabase/migrations/0001_schema.sql` | Tablas, índices y alta automática de perfil |
+| `supabase/migrations/0001_schema.sql` | Schema `gymapp`, tablas, índices y alta automática de perfil |
 | `supabase/migrations/0002_rls.sql` | RLS en todo + vistas de ayuda |
-| `supabase/migrations/0003_storage.sql` | Bucket público `ejercicios` |
+| `supabase/migrations/0003_storage.sql` | Bucket público `gymapp-ejercicios` |
 | `supabase/migrations/0004_seed_alimentos.sql` | 112 alimentos argentinos |
 | `supabase/migrations/0005_seed_ejercicios.sql` | 364 ejercicios de gimnasio |
 
 Todas son idempotentes: se pueden volver a correr sin duplicar nada.
+
+**Paso que no es opcional:** en *Project Settings → API → Exposed schemas*
+agregar `gymapp` a la lista (junto a `public`). Sin esto, PostgREST no
+sabe que el schema existe y todas las llamadas de la app devuelven 404.
 
 En **Authentication → Providers** habilitar *Email* y *Google*. Para Google
 hace falta un OAuth client en Google Cloud; la URL de redirección es la que

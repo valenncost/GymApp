@@ -21,5 +21,10 @@ export const supabase = createClient(
       detectSessionInUrl: true,
       storageKey: 'gymapp-auth',
     },
+    // Las tablas viven en `gymapp`, no en `public`: asi el proyecto de
+    // Supabase se puede compartir con otra app sin chocar nombres.
+    // Tiene que estar agregado en Project Settings -> API -> Exposed
+    // schemas, si no PostgREST devuelve 404 para todo.
+    db: { schema: 'gymapp' },
   },
 );

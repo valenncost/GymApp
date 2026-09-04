@@ -7,7 +7,7 @@
 -- Idempotente: `on conflict do nothing` contra alimentos_catalogo_nombre_key.
 -- =====================================================================
 
-insert into public.alimentos (nombre, porcion_desc, kcal, proteina_g, carbos_g, grasa_g, user_id) values
+insert into gymapp.alimentos (nombre, porcion_desc, kcal, proteina_g, carbos_g, grasa_g, user_id) values
 -- Huevos y lacteos ---------------------------------------------------
   ('Huevo',                    '1 unidad',   78,  6.3,  0.6,  5.3, null),
   ('Clara de huevo',           '1 unidad',   17,  3.6,  0.2,  0.0, null),

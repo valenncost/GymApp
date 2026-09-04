@@ -15,29 +15,29 @@ insert into auth.users (id, email) values
 
 -- Nombres a proposito raros: el test corre despues de las semillas y
 -- el catalogo tiene indice unico por nombre.
-insert into public.ejercicios (id, nombre, grupo_muscular, user_id) values
+insert into gymapp.ejercicios (id, nombre, grupo_muscular, user_id) values
   ('aaaaaaa1-0000-0000-0000-000000000001', 'Ejercicio de prueba del catalogo', 'piernas', null),
   ('aaaaaaa1-0000-0000-0000-000000000002', 'Invento de Ana',  'pecho', '11111111-1111-1111-1111-111111111111'),
   ('aaaaaaa1-0000-0000-0000-000000000003', 'Invento de Beto', 'pecho', '22222222-2222-2222-2222-222222222222');
 
-insert into public.rutinas (id, user_id, nombre, orden) values
+insert into gymapp.rutinas (id, user_id, nombre, orden) values
   ('bbbbbbb1-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Dia A de Ana',  0),
   ('bbbbbbb1-0000-0000-0000-000000000002', '22222222-2222-2222-2222-222222222222', 'Dia A de Beto', 0);
 
-insert into public.sesiones (id, user_id, rutina_id, fecha) values
+insert into gymapp.sesiones (id, user_id, rutina_id, fecha) values
   ('ccccccc1-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'bbbbbbb1-0000-0000-0000-000000000001', current_date),
   ('ccccccc1-0000-0000-0000-000000000002', '22222222-2222-2222-2222-222222222222', 'bbbbbbb1-0000-0000-0000-000000000002', current_date);
 
-insert into public.series (sesion_id, ejercicio_id, numero, peso_kg, reps) values
+insert into gymapp.series (sesion_id, ejercicio_id, numero, peso_kg, reps) values
   ('ccccccc1-0000-0000-0000-000000000001', 'aaaaaaa1-0000-0000-0000-000000000001', 1, 80, 10),
   ('ccccccc1-0000-0000-0000-000000000002', 'aaaaaaa1-0000-0000-0000-000000000001', 1, 999, 10);
 
 -- El trigger de alta tiene que haber creado los dos profiles ---------
 do $$
 begin
-  assert (select count(*) from public.profiles) = 2,
+  assert (select count(*) from gymapp.profiles) = 2,
     'el trigger on_auth_user_created no creo los profiles';
-  assert (select meta_agua_ml from public.profiles
+  assert (select meta_agua_ml from gymapp.profiles
           where id = '11111111-1111-1111-1111-111111111111') = 3250,
     'las metas por defecto no se aplicaron';
 end
@@ -51,39 +51,39 @@ set local request.jwt.claims = '{"sub":"11111111-1111-1111-1111-111111111111"}';
 
 do $$
 begin
-  assert (select count(*) from public.profiles) = 1,
+  assert (select count(*) from gymapp.profiles) = 1,
     'Ana ve profiles ajenos';
 
-  assert (select count(*) from public.rutinas) = 1
-     and (select nombre from public.rutinas) = 'Dia A de Ana',
+  assert (select count(*) from gymapp.rutinas) = 1
+     and (select nombre from gymapp.rutinas) = 'Dia A de Ana',
     'Ana ve rutinas ajenas';
 
-  assert (select count(*) from public.sesiones) = 1,
+  assert (select count(*) from gymapp.sesiones) = 1,
     'Ana ve sesiones ajenas';
 
-  assert (select count(*) from public.series) = 1
-     and (select peso_kg from public.series) = 80,
+  assert (select count(*) from gymapp.series) = 1
+     and (select peso_kg from gymapp.series) = 80,
     'Ana ve series ajenas';
 
   -- catalogo (user_id null) + el propio, nunca el de Beto.
   -- Contamos solo los que tienen dueño: el catalogo publico ya viene
   -- sembrado y su tamaño no tiene que importar acá.
-  assert (select count(*) from public.ejercicios where user_id is not null) = 1,
+  assert (select count(*) from gymapp.ejercicios where user_id is not null) = 1,
     'Ana ve ejercicios de otro dueño';
-  assert exists (select 1 from public.ejercicios where nombre = 'Invento de Ana'),
+  assert exists (select 1 from gymapp.ejercicios where nombre = 'Invento de Ana'),
     'Ana no ve su propio ejercicio';
-  assert exists (select 1 from public.ejercicios
+  assert exists (select 1 from gymapp.ejercicios
                  where nombre = 'Ejercicio de prueba del catalogo'),
     'Ana no ve el catalogo publico';
-  assert not exists (select 1 from public.ejercicios where nombre = 'Invento de Beto'),
+  assert not exists (select 1 from gymapp.ejercicios where nombre = 'Invento de Beto'),
     'Ana ve ejercicios propios de Beto';
 
   -- las vistas de ayuda tambien filtran
-  assert (select count(*) from public.ultimos_pesos) = 1,
+  assert (select count(*) from gymapp.ultimos_pesos) = 1,
     'la vista ultimos_pesos no respeta RLS';
-  assert (select peso_kg from public.ultimos_pesos) = 80,
+  assert (select peso_kg from gymapp.ultimos_pesos) = 80,
     'la vista ultimos_pesos filtro mal';
-  assert (select count(*) from public.records_ejercicio) = 1,
+  assert (select count(*) from gymapp.records_ejercicio) = 1,
     'la vista records_ejercicio no respeta RLS';
 end
 $$;
@@ -94,7 +94,7 @@ declare
   ok boolean;
 begin
   begin
-    insert into public.rutinas (user_id, nombre) values
+    insert into gymapp.rutinas (user_id, nombre) values
       ('22222222-2222-2222-2222-222222222222', 'colada en la rutina de Beto');
     ok := false;
   exception when insufficient_privilege then
@@ -103,7 +103,7 @@ begin
   assert ok, 'Ana pudo insertar una rutina a nombre de Beto';
 
   begin
-    insert into public.series (sesion_id, ejercicio_id, numero, peso_kg, reps)
+    insert into gymapp.series (sesion_id, ejercicio_id, numero, peso_kg, reps)
     values ('ccccccc1-0000-0000-0000-000000000002',
             'aaaaaaa1-0000-0000-0000-000000000001', 2, 1, 1);
     ok := false;
@@ -113,18 +113,18 @@ begin
   assert ok, 'Ana pudo insertar una serie en la sesion de Beto';
 
   begin
-    update public.profiles set nombre = 'hackeado'
+    update gymapp.profiles set nombre = 'hackeado'
     where id = '22222222-2222-2222-2222-222222222222';
     ok := not found;
   end;
-  assert (select nombre from public.profiles
+  assert (select nombre from gymapp.profiles
           where id = '22222222-2222-2222-2222-222222222222') is distinct from 'hackeado'
-    or not exists (select 1 from public.profiles
+    or not exists (select 1 from gymapp.profiles
                    where id = '22222222-2222-2222-2222-222222222222'),
     'Ana pudo editar el profile de Beto';
 
   begin
-    insert into public.ejercicios (nombre, user_id) values ('catalogo pirata', null);
+    insert into gymapp.ejercicios (nombre, user_id) values ('catalogo pirata', null);
     ok := false;
   exception when insufficient_privilege then
     ok := true;
@@ -140,9 +140,9 @@ set local request.jwt.claims = '{"sub":"22222222-2222-2222-2222-222222222222"}';
 
 do $$
 begin
-  assert (select nombre from public.rutinas) = 'Dia A de Beto',
+  assert (select nombre from gymapp.rutinas) = 'Dia A de Beto',
     'Beto no ve su rutina';
-  assert (select peso_kg from public.series) = 999,
+  assert (select peso_kg from gymapp.series) = 999,
     'Beto no ve su serie';
 end
 $$;
@@ -158,7 +158,7 @@ declare
   n int;
 begin
   begin
-    select count(*) into n from public.rutinas;
+    select count(*) into n from gymapp.rutinas;
   exception when insufficient_privilege then
     n := 0;
   end;
