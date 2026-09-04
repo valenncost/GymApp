@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+*.local
+.wrangler/
+.DS_Store
+*.tsbuildinfo
+capturas/
+test-results/
+playwright-report/
